@@ -1,0 +1,17 @@
+{
+  "$schema": "../../frontend/node_modules/wrangler/config-schema.json",
+  "name": "site",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "account_id": "ec85acb3b08895ddce3ffff97db765cc",
+  "workers_dev": true,
+  "assets": {
+    "directory": "../../frontend/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/media/*", "/downloads/*"]
+  },
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "dt-archive-media" }],
+  "vars": { "SEARCH_ORIGIN": "https://dt-archive-search.fly.dev" },
+  "observability": { "enabled": true }
+}

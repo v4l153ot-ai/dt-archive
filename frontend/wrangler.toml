@@ -1,0 +1,11 @@
+# Cloudflare Pages configuration for Visual Atlas frontend
+# Build command and output directory
+
+name = "visual-atlas"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "./dist"
+
+[env]
+# API base URL (set in Cloudflare dashboard or .env)
+# VITE_API_BASE = "https://your-api.example.com"
+# VITE_DERIVATIVES_BASE = "https://derivatives.your-domain.com"

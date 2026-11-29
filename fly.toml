@@ -1,0 +1,28 @@
+# Visual Atlas — Fly.io config for the Python search API
+# Deploy with: fly deploy
+# First run: fly launch --no-machine
+
+app = "visual-atlas-api"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines = 0
+  max_machines = 1
+
+[vm]
+  memory = "2gb"
+  cpu = 1
+
+[[http_service.checks]]
+  interval = "30s"
+  timeout = "10s"
+  grace_period = "300s"  # 5 min for model load on cold start
+  method = "GET"
+  path = "/health"

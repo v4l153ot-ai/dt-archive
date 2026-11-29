@@ -1,0 +1,26 @@
+[project]
+name = "visual-atlas"
+version = "0.1.0"
+description = "Visual atlas pipeline — image ingestion, embeddings, map layout, and search"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "Pillow>=12.0",
+    "pillow-avif-plugin>=1.4",
+    "numpy>=2.0",
+    "open-clip-torch>=3.0",
+    "torch>=2.10",
+    "torchvision>=0.29",
+    "umap-learn>=0.5",
+    "scikit-learn>=1.5",
+    "pandas>=2.0",
+    "exifread>=3.0",
+    "tqdm>=4.60",
+    "fastapi>=0.143.2",
+    "uvicorn>=0.54.0",
+    "psycopg2-binary>=2.9.13",
+    "pillow-heif>=1.8.1",
+    "transformers>=5.20.1",
+]
+
+[tool.uv]
+# Keep resolution fast

@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Environment
+.env
+.env.local
+
+# Data (large files — don't commit)
+derivatives/
+checkpoints/
+layouts/
+pilot/
+logs/
+embeddings/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Large data (regenerated locally — don't commit)
+datasets/
+media/
+downloads/
+cloudflare/static/
+cloudflare/search/bundle/
+
+# OS
+.DS_Store
+*.otf

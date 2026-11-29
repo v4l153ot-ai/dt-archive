@@ -1,0 +1,29 @@
+# Visual Atlas — Local Supabase with pgvector
+# Run with: docker compose up -d
+# Requires: colima/docker running
+
+version: "3.8"
+
+services:
+  postgres:
+    image: supabase/postgres:15.6.1.1
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./supabase/migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # We don't need the full Supabase stack locally — just Postgres + pgvector
+  # The migration SQL handles schema + RLS + pgvector extension
+
+volumes:
+  postgres_data:
